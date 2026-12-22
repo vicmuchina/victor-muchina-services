@@ -1,56 +1,60 @@
 WEBVTT
 
-00:00:00.050 --> 00:00:02.224
+00:00:00.050 --> 00:00:02.150
 Scored 90. Missing a must-have. Flagged.
 
 
-00:00:02.474 --> 00:00:05.332
+00:00:02.470 --> 00:00:04.660
 This is the CV Screening Starter Kit:
 
 
-00:00:05.332 --> 00:00:08.599
+00:00:04.920 --> 00:00:08.550
 Python 3, standard library only, no network calls.
 
 
-00:00:08.849 --> 00:00:12.241
+00:00:08.890 --> 00:00:11.440
 Give it a role brief and plain-text CVs.
 
 
-00:00:12.241 --> 00:00:14.785
+00:00:11.710 --> 00:00:14.730
 It scores must-haves, experience and nice-to-haves.
 
 
-00:00:15.035 --> 00:00:16.854
+00:00:15.080 --> 00:00:16.940
 Then it writes a ranked CSV
 
 
-00:00:16.854 --> 00:00:18.976
+00:00:16.940 --> 00:00:18.930
 with a review flag for missing must-haves.
 
 
-00:00:19.226 --> 00:00:22.314
-It's not an ATS. It doesn't make hiring decisions.
+00:00:19.240 --> 00:00:20.710
+It's not an ATS.
 
 
-00:00:22.314 --> 00:00:25.402
+00:00:20.950 --> 00:00:22.810
+It doesn't make hiring decisions.
+
+
+00:00:23.090 --> 00:00:25.180
 It just gives you a shortlist you can inspect.
 
 
-00:00:25.652 --> 00:00:27.267
+00:00:25.650 --> 00:00:27.390
 Forty-nine dollars on Gumroad.
 
 
-00:00:27.267 --> 00:00:28.882
+00:00:27.640 --> 00:00:28.790
 Full link on screen.
 
 
-00:00:29.132 --> 00:00:31.374
+00:00:29.130 --> 00:00:31.120
 If your team is drowning in CVs,
 
 
-00:00:31.374 --> 00:00:32.655
+00:00:31.560 --> 00:00:32.180
 start with the kit,
 
 
-00:00:32.655 --> 00:00:34.576
+00:00:32.360 --> 00:00:34.510
 or book a fixed-scope workflow audit.
