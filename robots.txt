@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vicmuchina.github.io/victor-muchina-services/sitemap.xml
