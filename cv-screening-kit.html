@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV Screening Starter Kit — Victor Muchina</title>
   <meta name="description" content="A small, auditable Python kit for a first-pass CV shortlist. For recruitment teams that want a clearer inbox without a black-box ATS.">
+  <meta property="og:title" content="CV Screening Starter Kit — Victor Muchina">
+  <meta property="og:description" content="A small, auditable Python kit for a first-pass CV shortlist. Watch the 36-second demo.">
+  <meta property="og:image" content="https://vicmuchina.github.io/victor-muchina-services/assets/cv-kit-cover.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
     :root { --ink:#15181b; --paper:#f4f0e6; --card:#fffdf7; --muted:#5f6468; --line:#d9d2c2; --accent:#b8421b; --dark:#15181b; }
@@ -48,6 +53,18 @@
     <h1>A first-pass shortlist you can audit.</h1>
     <p class="lead">A small Python kit that reads plain-text CVs, compares them with a job brief and writes a ranked CSV for a human to review. No black-box ATS, no network calls, no external dependencies.</p>
 
+    <div class="card" id="demo" style="margin-top:24px">
+      <h2>Watch the 36-second demo</h2>
+      <p>A real walkthrough of the kit: a flagged sample row, the ranked CSV, and the limits. Sample CVs are fictional; narration is AI (Kokoro).</p>
+      <div style="max-width:360px;margin:0 auto">
+        <video controls playsinline preload="metadata" poster="assets/cv-screening-starter-kit-demo-thumbnail.png" style="width:100%;height:auto;border-radius:18px;display:block">
+          <source src="assets/cv-screening-starter-kit-demo.mp4" type="video/mp4">
+          <track kind="captions" src="assets/cv-screening-starter-kit-demo.vtt" srclang="en" label="English" default>
+        </video>
+      </div>
+      <p class="fine">AI narration (Kokoro); original music/SFX; real sample output from the kit. <a href="#price">Buy on Gumroad — $49</a>.</p>
+    </div>
+
     <div class="grid">
       <div class="card">
         <h2>What's inside</h2>
@@ -78,7 +95,7 @@
       <p class="fine">Design notes: <a href="articles/auditable-ai.html">Designing an auditable AI feature</a>. Want the paid diagnosis first? <a href="sample-workflow-audit-recruitment.pdf">See a sample recruitment workflow audit (PDF)</a> or the <a href="recruitment-audit.html">recruitment-specific audit page</a> — KES 5,000, credited toward a pilot.</p>
     </div>
 
-    <div class="price">
+    <div class="price" id="price">
       <h2>Price</h2>
       <p class="amount">KES 5,000 <small>or US$49</small></p>
       <p>One-time purchase. Instant checkout on Gumroad, or manual delivery by email within one business day.</p>
