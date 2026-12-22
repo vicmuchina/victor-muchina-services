@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAD Copilot — grounded AI for FreeCAD and KiCad</title>
+  <meta name="description" content="CAD Copilot puts an AI agent inside FreeCAD and KiCad. Click geometry, get exact coordinates in the prompt, execute through MCP, and verify with screenshots and DRC/ERC gates.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink:#15181b; --paper:#f4f0e6; --card:#fffdf7; --muted:#5f6468; --line:#d9d2c2; --accent:#b8421b; --dark:#15181b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--paper); color:var(--ink); line-height:1.6; }
+    .wrap { max-width:1000px; margin:0 auto; padding:32px 20px 64px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:40px; }
+    .brand { font-weight:800; letter-spacing:.02em; text-decoration:none; color:var(--ink); }
+    .back { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:12px; font-weight:700; color:var(--accent); margin:0 0 8px; }
+    h1 { font-size:clamp(34px,6vw,58px); line-height:1.03; margin:0 0 18px; }
+    .lead { font-size:19px; color:var(--muted); max-width:800px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin:28px 0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+    .card h2 { font-size:20px; margin:0 0 10px; }
+    .card p, .card li { font-size:15px; color:var(--muted); }
+    .card ul { padding-left:20px; margin:8px 0 0; }
+    .steps { counter-reset:step; display:grid; gap:12px; margin:24px 0; }
+    .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px 16px 58px; position:relative; }
+    .step:before { counter-increment:step; content:counter(step); position:absolute; left:16px; top:16px; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; text-align:center; line-height:28px; }
+    .step h3 { font-size:17px; margin:0 0 4px; }
+    .step p { margin:0; font-size:15px; color:var(--muted); }
+    .price { background:var(--dark); color:#f4f0e6; border-radius:20px; padding:28px; margin:30px 0; }
+    .price h2 { margin:0 0 8px; font-size:28px; }
+    .price p { color:#c9c3b6; margin:0 0 16px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .btn { display:inline-block; padding:12px 20px; border-radius:999px; text-decoration:none; font-weight:700; font-size:15px; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-light { border:1px solid #f4f0e6; color:#f4f0e6; }
+    .fine { font-size:13px; color:var(--muted); }
+    .note { background:#fff6df; border:1px solid #e5c98e; border-radius:12px; padding:14px 16px; font-size:14px; margin:22px 0; }
+    a { color:var(--ink); }
+    @media (max-width:600px) { .top { align-items:flex-start; flex-direction:column; } h1 { font-size:38px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html">Victor Muchina</a>
+      <a class="back" href="index.html">← Back to services</a>
+    </div>
+
+    <p class="eyebrow">AI developer tools · working prototype</p>
+    <h1>Point at geometry. Talk. Verify.</h1>
+    <p class="lead">CAD Copilot puts an AI agent inside FreeCAD and KiCad. Click a face, edge, track or pad and its exact coordinates go into the prompt; the agent executes through MCP and must pass screenshot, DRC or ERC verification before a change counts as done.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>The problem</h2>
+        <p>Generic AI chat cannot see the model, and CAD agents that guess coordinates create expensive mistakes. Engineers need help that is grounded in the live document, inspectable at every step, and verified before it touches the design.</p>
+      </div>
+      <div class="card">
+        <h2>The approach</h2>
+        <p>Make the geometry the prompt. Click a face or track, inject exact numbers, let the agent plan and execute through MCP tools, then require a verification gate. You stay in control of every change.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><h3>Click the geometry</h3><p>Faces, edges, tracks, vias, pads, footprints and zones become typed context lines with exact coordinates and IDs.</p></div>
+      <div class="step"><h3>Agent plans and executes</h3><p>The agent runs sketch → constrain → pad/pocket in FreeCAD, or schematic → footprint → route in KiCad, through the live document bridge.</p></div>
+      <div class="step"><h3>Verification gate</h3><p>Screenshots, DRC/ERC, connectivity checks and SPICE/EMC checks block "done" until the result is verified.</p></div>
+      <div class="step"><h3>You approve</h3><p>Every action is visible and interruptible. No hidden batch edits, no auto-routing without review.</p></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>What is working</h2>
+        <ul>
+          <li>FreeCAD 1.1 dock panel with selection injection and screenshot verification</li>
+          <li>FreeCAD MCP server over XML-RPC and a TUI panel</li>
+          <li>KiCad 10 dock panel with click-to-ground board context</li>
+          <li>SKiDL schematic generation, LCSC/JLCPCB footprint data</li>
+          <li>Conversational routing one segment at a time</li>
+          <li>Mandatory DRC/ERC gates; Gerber/drill/pick-and-place export</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Status and team</h2>
+        <p><strong>Working prototype, private beta.</strong> The public showcase covers the architecture and key workflows; full source is available to design partners under a lightweight agreement. We are looking for three hardware/PCB teams to pilot it.</p>
+        <p>Built by Victor Muchina in Nairobi. BSc Microprocessor Technology and Instrumentation, University of Nairobi; builder of a steel-tube CoreXY 3D printer and embedded/PCB projects.</p>
+      </div>
+    </div>
+
+    <div class="price">
+      <h2>Design partner programme</h2>
+      <p>If your team does mechanical or PCB design and wants to try a grounded, verifiable CAD agent, tell me about one workflow. I will set up a short pilot and work with you on the gaps.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:vicmuchina1234@gmail.com?subject=%5BIncome%20Ops%5D%20CAD%20Copilot%20design%20partner">Request a design partner call</a>
+        <a class="btn btn-light" href="https://github.com/vicmuchina/cad-copilot-showcase">Read the showcase</a>
+      </div>
+    </div>
+
+    <div class="note"><strong>Honest note:</strong> this is an early prototype, not a finished commercial product. The public showcase is architecture and workflow documentation; the full code is private while the product is being prepared. I use AI tools to build faster and I am transparent about that.</div>
+
+    <p class="fine">Victor Macharia Muchina · Nairobi, Kenya · <a href="index.html">Services</a> · <a href="workflow-audit.html">Workflow Audit</a> · <a href="https://github.com/vicmuchina/cad-copilot-showcase">Showcase repo</a></p>
+  </div>
+</body>
+</html>
