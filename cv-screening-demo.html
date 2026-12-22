@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample CV shortlist — Victor Muchina</title>
+  <meta name="description" content="Illustrative CV-screening output from three fictional candidates, showing the structured shortlist an AI workflow pilot can produce.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink:#15181b; --paper:#f4f0e6; --card:#fffdf7; --muted:#5f6468; --line:#d9d2c2; --accent:#b8421b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--paper); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:960px; margin:0 auto; padding:32px 20px 64px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:36px; }
+    .brand { font-weight:800; letter-spacing:.02em; text-decoration:none; color:var(--ink); }
+    .back { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:12px; font-weight:700; color:var(--accent); margin:0 0 8px; }
+    h1 { font-size:clamp(30px,5vw,48px); line-height:1.05; margin:0 0 16px; }
+    .lead { font-size:18px; color:var(--muted); max-width:760px; }
+    .note { background:#fff6df; border:1px solid #e5c98e; border-radius:10px; padding:14px 16px; margin:24px 0; font-size:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin:24px 0; }
+    .brief { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+    .brief dt { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700; }
+    .brief dd { margin:2px 0 0; font-weight:600; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+    .score { font-weight:800; font-variant-numeric:tabular-nums; }
+    .flag { color:var(--accent); font-weight:700; }
+    .ok { color:#0b6b3a; font-weight:700; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+    .btn { display:inline-block; padding:11px 18px; border-radius:999px; text-decoration:none; font-weight:700; font-size:14px; }
+    .btn-primary { background:var(--ink); color:#fff; }
+    .btn-secondary { border:1px solid var(--ink); color:var(--ink); }
+    code { background:#ece6d8; padding:2px 6px; border-radius:5px; font-size:.9em; }
+    @media (max-width:600px) { .top { align-items:flex-start; flex-direction:column; } table { font-size:12px; } th,td { padding:8px 5px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html">Victor Muchina</a>
+      <a class="back" href="index.html">← Back to services</a>
+    </div>
+
+    <p class="eyebrow">Sample output · fictional demo</p>
+    <h1>A shortlist a recruiter can scan in 30 seconds.</h1>
+    <p class="lead">This is an illustrative CV-screening output using three fictional candidates. A real pilot would use your job brief and your own CVs, with personal data handled carefully and a human reviewing every shortlist.</p>
+
+    <div class="note"><strong>Important:</strong> these candidates are fictional, the scores are illustrative, and this is not client work. It shows the shape of the deliverable: a ranked sheet with matched requirements and a review flag for missing or unclear evidence.</div>
+
+    <div class="card">
+      <dl class="brief">
+        <div><dt>Role</dt><dd>Junior Python Automation Engineer</dd></div>
+        <div><dt>Must-have</dt><dd>Python · API · SQL · Git</dd></div>
+        <div><dt>Nice-to-have</dt><dd>OpenAI/LLM · Docker · Linux</dd></div>
+        <div><dt>Experience target</dt><dd>1–3 years</dd></div>
+      </dl>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead><tr><th>#</th><th>Candidate</th><th>Score</th><th>Years</th><th>Must-have matched</th><th>Nice-to-have</th><th>Review?</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Candidate A (fictional)<br><small>candidate.a@example.com</small></td><td class="score">100</td><td>2</td><td>Python, API, SQL, Git</td><td>OpenAI, Linux, Docker</td><td class="ok">No</td></tr>
+          <tr><td>2</td><td>Candidate C (fictional)<br><small>candidate.c@example.com</small></td><td class="score">80</td><td>1</td><td>Python, SQL, API</td><td>—</td><td class="flag">Yes — missing Git</td></tr>
+          <tr><td>3</td><td>Candidate B (fictional)<br><small>candidate.b@example.com</small></td><td class="score">65</td><td>4</td><td>Python, API, Git</td><td>—</td><td class="flag">Yes — missing SQL; above target years</td></tr>
+        </tbody>
+      </table>
+      <div class="actions">
+        <a class="btn btn-primary" href="cv-screening-shortlist.csv">Download the sample CSV</a>
+        <a class="btn btn-secondary" href="mailto:vicmuchina1234@gmail.com?subject=%5BIncome%20Ops%5D%20CV%20screening%20pilot">Ask about a CV-screening pilot</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;font-size:22px;">What a pilot would change</h2>
+      <p>For a real engagement, the workflow would read your actual CVs, use your job brief and scoring rules, and flag anything unclear for a human. Typical output: one row per candidate, matched requirements, gaps, and a short reason for the ranking. The one-week pilot is fixed-scope and uses a sample of CVs with personal data removed.</p>
+      <p style="margin-bottom:0;">See the <a href="index.html#pricing">AI workflow offer</a> or <a href="https://contra.com/s/QOFM22AM-ai-workflow-automation-build" target="_blank" rel="noopener noreferrer">book through Contra</a>.</p>
+    </div>
+  </div>
+</body>
+</html>

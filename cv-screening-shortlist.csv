@@ -1,0 +1,4 @@
+name,email,years_experience,must_have_matched,nice_to_have_matched,score,review_flag
+Candidate A (fictional),candidate.a@example.com,2,"python, api, sql, git","openai, docker, linux",100,No
+Candidate C (fictional),candidate.c@example.com,1,"python, api, sql",,80,Yes
+Candidate B (fictional),candidate.b@example.com,4,"python, api, git",,65,Yes
