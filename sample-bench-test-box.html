@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample concept — ESP32 Bench Test Box</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+  :root { --ink:#15181b; --muted:#555b60; --line:#d9d2c2; --accent:#b8421b; --paper:#fffdf7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); line-height:1.45; font-size:10.5pt; background:#fff; }
+  .page { max-width:190mm; margin:0 auto; padding:0; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:12px; }
+  .brand { font-weight:800; font-size:13pt; letter-spacing:.01em; }
+  .meta { text-align:right; font-size:8.5pt; color:var(--muted); }
+  .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:8pt; font-weight:700; color:var(--accent); margin:0 0 4px; }
+  h1 { font-size:24pt; line-height:1.05; margin:0 0 6px; }
+  .lead { font-size:11pt; color:var(--muted); margin:0 0 12px; }
+  h2 { font-size:12.5pt; margin:14px 0 5px; }
+  p { margin:0 0 7px; }
+  ul { margin:0 0 7px; padding-left:18px; }
+  li { margin:0 0 3px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); }
+  .card h3 { font-size:10.5pt; margin:0 0 4px; }
+  .card p, .card li { font-size:9.5pt; color:var(--muted); }
+  .diagram { border:1px solid var(--line); border-radius:8px; padding:12px; margin:8px 0; background:#fbf8ef; }
+  .flow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; font-size:9.5pt; }
+  .box { border:1.5px solid var(--ink); border-radius:6px; padding:8px 10px; background:#fff; font-weight:600; }
+  .arrow { color:var(--accent); font-weight:800; font-size:14pt; }
+  .small { font-size:8.5pt; color:var(--muted); }
+  .note { border-left:4px solid var(--accent); padding:8px 12px; background:#fff6df; margin:10px 0; font-size:9.5pt; }
+  .price { background:#15181b; color:#f4f0e6; border-radius:10px; padding:12px 14px; margin:10px 0; page-break-inside:avoid; }
+  .price h2 { color:#f4f0e6; margin-top:0; }
+  .price p { color:#d6d0c4; }
+  .price strong { color:#fff; }
+  table { width:100%; border-collapse:collapse; margin:6px 0 8px; font-size:9.3pt; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding:5px 4px; vertical-align:top; }
+  th { background:#f2ecdd; font-size:9pt; }
+  .footer { border-top:1px solid var(--line); margin-top:12px; padding-top:6px; font-size:8.5pt; color:var(--muted); }
+  @media print { .page { padding:0; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div>
+      <div class="brand">Victor Muchina</div>
+      <div class="small">Embedded &amp; test-fixture partner · Nairobi</div>
+    </div>
+    <div class="meta">Sample concept · 22 Dec 2026<br>Non-clinical bench use only</div>
+  </div>
+
+  <p class="eyebrow">Sample concept — not a client deliverable</p>
+  <h1>ESP32 Bench Test Box</h1>
+  <p class="lead">A small, repeatable test box for a monitor or ultrasound service bench: simulate sensor/load inputs, run a fixed test sequence, and log pass/fail readings. This is a sample of how I would scope a one-device-family bench fixture.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>What it does</h3>
+      <ul>
+        <li>Provides repeatable sensor/load inputs to the device under test</li>
+        <li>Runs a fixed test sequence with pass/fail checks</li>
+        <li>Shows readings on a small display and logs to USB/Wi-Fi</li>
+        <li>Exports a CSV/JSON record per test run</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What it is not</h3>
+      <p>Not a certified calibrator, not a medical device, and not a replacement for the manufacturer's service procedure. It is a bench aid for non-clinical testing and service documentation.</p>
+    </div>
+  </div>
+
+  <h2>Block diagram</h2>
+  <div class="diagram">
+    <div class="flow">
+      <div class="box">Device under test<br><span class="small">monitor / ultrasound family</span></div>
+      <div class="arrow">→</div>
+      <div class="box">Sensor / load interface<br><span class="small">test points, terminals, relays</span></div>
+      <div class="arrow">→</div>
+      <div class="box">ESP32-S3<br><span class="small">firmware + test sequence</span></div>
+      <div class="arrow">→</div>
+      <div class="box">Display + USB/Wi-Fi<br><span class="small">pass/fail + CSV log</span></div>
+    </div>
+  </div>
+
+  <h2>Test flow</h2>
+  <table>
+    <tr><th>Step</th><th>Action</th><th>Output</th></tr>
+    <tr><td>1</td><td>Connect the device under test to the labeled test points</td><td>Ready state on display</td></tr>
+    <tr><td>2</td><td>Select the device family / test profile</td><td>Profile loaded</td></tr>
+    <tr><td>3</td><td>Run the fixed test sequence</td><td>Sensor/load readings</td></tr>
+    <tr><td>4</td><td>Review pass/fail checks and capture notes</td><td>Run summary</td></tr>
+    <tr><td>5</td><td>Export the log</td><td>CSV/JSON + timestamp</td></tr>
+  </table>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Indicative BOM (parts not included)</h3>
+      <ul>
+        <li>ESP32-S3 development board</li>
+        <li>ADS1115 ADC or equivalent sensor interface</li>
+        <li>Relay/load module, terminals and test points</li>
+        <li>OLED display, 12V/5V supply, enclosure</li>
+        <li>Approx. US$40–70 in parts for one prototype</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Deliverables</h3>
+      <ul>
+        <li>Wiring diagram and BOM</li>
+        <li>Firmware source and test sequence</li>
+        <li>FreeCAD enclosure / mounting files</li>
+        <li>One-page service checklist for the chosen family</li>
+        <li>Handover notes and a short walkthrough</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="price">
+    <h2>Example scope options</h2>
+    <p><strong>Concept pack — US$250:</strong> block diagram, BOM, wiring notes, firmware skeleton and test flow for one device family.</p>
+    <p><strong>Working bench box — US$450:</strong> assembled and tested prototype, FreeCAD enclosure, firmware, wiring notes and handover. Client buys or reimburses parts.</p>
+    <p><strong>Service checklist add-on — US$150:</strong> a model-specific pass/fail checklist and log template for the service team.</p>
+    <p class="small">Indicative pricing for scoping; final price depends on the device family, number of test points and enclosure needs. Timeline: 2–3 weeks after scope sign-off.</p>
+  </div>
+
+  <div class="note"><strong>Honest note:</strong> I am not a certified medical-device manufacturer or calibration lab. This concept is for non-clinical bench testing and service documentation. Anything patient-connected or safety-certified must be scoped with the appropriate regulatory partner.</div>
+
+  <div class="footer">
+    Victor Macharia Muchina · Nairobi, Kenya · +254 797 389 366 · vicmuchina1234@gmail.com<br>
+    More: https://vicmuchina.github.io/victor-muchina-services/embedded-partner.html
+  </div>
+</div>
+</body>
+</html>
