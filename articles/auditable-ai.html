@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing an auditable AI feature — Victor Muchina</title>
+  <meta name="description" content="A practical pattern for AI features that earn trust: deterministic baselines, visible scoring, LLMs as assistants, review states and data minimisation.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink:#15181b; --paper:#f4f0e6; --card:#fffdf7; --muted:#5f6468; --line:#d9d2c2; --accent:#b8421b; --dark:#15181b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--paper); color:var(--ink); line-height:1.7; }
+    .wrap { max-width:820px; margin:0 auto; padding:32px 20px 72px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:36px; }
+    .brand { font-weight:800; letter-spacing:.02em; text-decoration:none; color:var(--ink); }
+    .back { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:12px; font-weight:700; color:var(--accent); margin:0 0 8px; }
+    h1 { font-size:clamp(34px,6vw,52px); line-height:1.06; margin:0 0 16px; }
+    .lead { font-size:19px; color:var(--muted); }
+    h2 { font-size:26px; margin:38px 0 10px; }
+    p, li { font-size:17px; }
+    p { margin:12px 0; }
+    ul, ol { padding-left:24px; }
+    li { margin:6px 0; }
+    blockquote { margin:22px 0; padding:14px 20px; border-left:4px solid var(--accent); background:var(--card); color:var(--muted); }
+    code { background:#ece6d8; padding:2px 6px; border-radius:5px; font-size:0.92em; }
+    .meta { font-size:14px; color:var(--muted); margin-top:8px; }
+    .callout { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:24px 0; }
+    .callout p { margin:0; }
+    .footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+    a { color:var(--ink); }
+    @media (max-width:600px) { .top { align-items:flex-start; flex-direction:column; } h1 { font-size:36px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="../index.html">Victor Muchina</a>
+      <a class="back" href="../index.html">← Back to services</a>
+    </div>
+
+    <p class="eyebrow">Case study · AI features</p>
+    <h1>Designing an auditable AI feature</h1>
+    <p class="lead">A practical pattern for small teams: start with a deterministic baseline, make the scoring visible, use an LLM as an assistant, and design review states instead of silent decisions.</p>
+    <p class="meta">By Victor Muchina · Nairobi, Kenya · 22 December 2026</p>
+
+    <p>Small teams want AI in hiring, support, sales and operations. They also have a reasonable fear: a black-box model rejects a good candidate, loses a customer request or makes a decision nobody can explain. In a hiring workflow, that fear is not abstract — it is a legal and trust problem.</p>
+
+    <p>I built a small CV-screening tool to explore a narrower question: what does an AI feature look like when a busy team can actually inspect it? The answer was not a bigger model. It was a sequence of small design decisions that keep the human in control.</p>
+
+    <h2>1. Start with a deterministic baseline</h2>
+    <p>Before any model is involved, define the job in a small, readable file: must-have skills, nice-to-have skills, an experience range and a target role. Then write a simple scoring function that reads plain-text CVs and produces a ranked CSV.</p>
+    <p>This baseline is deliberately boring. It has no network calls, no external dependencies and no hidden prompts. A recruiter can open the CSV, see why a candidate scored 100 and another scored 78, and correct the brief. That is the point: if the baseline is inspectable, the team can argue with it.</p>
+    <blockquote>If a feature cannot explain its first-pass ranking without an LLM, adding an LLM will not make it more trustworthy. It will make the explanation harder.</blockquote>
+
+    <h2>2. Add the LLM as an assistant, not the decision-maker</h2>
+    <p>The model is useful for the messy parts: extracting fields from a CV, summarising a long profile, normalising a job title or drafting a question for the hiring manager. It is a bad place to hide the final decision.</p>
+    <p>In practice, that means the model proposes structured data, the baseline scores it, and the human approves. If the model is unavailable, the deterministic path still runs. If the model returns an unexpected format, the workflow falls back to the baseline instead of silently dropping the candidate.</p>
+
+    <h2>3. Design review states, not silent decisions</h2>
+    <p>A ranked list is not enough. Each candidate needs a state that tells the recruiter what to do next: clear, review for a missing must-have, or needs a manual read. In the sample tool, the review flag is explicit, and the missing requirement is shown next to the score.</p>
+    <p>This is more useful than a single confidence number. It turns the output into a work queue. The team can sort by review state, open the reason, and make a decision. No candidate is auto-rejected by the model.</p>
+
+    <h2>4. Minimise data and keep the default local</h2>
+    <p>CVs contain names, phone numbers, addresses and sometimes identity details. A small team does not need all of that to rank skills. The safer default is local execution with plain-text files, no network calls, and a short note about what is stored and for how long.</p>
+    <p>If an external API is used, redact first, send only the fields needed for the task, and log that the call happened. A simple audit log — time, action, input file, model used, human override — is enough for most small teams. It does not need to be a compliance platform.</p>
+
+    <h2>5. Test the boring cases</h2>
+    <p>Sample CVs should include the obvious failures: a strong candidate missing one must-have, a weak candidate with a long keyword list, an unusual job title, a non-English name, a career gap. The goal is not a perfect score; it is a predictable review state.</p>
+    <p>Useful acceptance criteria are small: “every missing must-have produces a review flag”, “no candidate is rejected automatically”, “the same input produces the same output”, “the workflow still runs with the model disabled”. Those are testable in an afternoon.</p>
+
+    <h2>What I would do differently</h2>
+    <p>I would add a proper feedback loop earlier. The first version had no way for a recruiter to say “this flag is wrong” or “this skill should be a must-have”. A simple override log would have made the next iteration much more informed.</p>
+    <p>I would also resist the temptation to add more model features before the review experience was clear. The most valuable screen in the tool is not the model output; it is the short list with reasons a human can act on.</p>
+
+    <h2>When not to use AI</h2>
+    <p>If the workflow is a handful of applications a week, a spreadsheet and a clear checklist may be better. If the decision has legal or safety consequences, a human must own it. AI is a good assistant for extraction and summarisation; it is a poor substitute for accountability.</p>
+
+    <div class="callout">
+      <p><strong>The takeaway:</strong> trust comes from inspectability, not model size. Start with a baseline you can read, make the model a helper, and design the review state before you design the prompt.</p>
+    </div>
+
+    <p>The demo and code are public: <a href="https://github.com/vicmuchina/cv-screening-demo">github.com/vicmuchina/cv-screening-demo</a>. The packaged starter kit is at <a href="../cv-screening-kit.html">/cv-screening-kit.html</a>. The sample CVs are fictional; this article is not legal advice.</p>
+
+    <div class="footer">
+      <p>Victor Muchina · Nairobi, Kenya · AI automation and embedded systems · <a href="../index.html">Services</a> · <a href="../workflow-audit.html">Workflow Audit</a></p>
+    </div>
+  </div>
+</body>
+</html>
