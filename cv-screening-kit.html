@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV Screening Starter Kit — Victor Muchina</title>
+  <meta name="description" content="A small, auditable Python kit for a first-pass CV shortlist. For recruitment teams that want a clearer inbox without a black-box ATS.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink:#15181b; --paper:#f4f0e6; --card:#fffdf7; --muted:#5f6468; --line:#d9d2c2; --accent:#b8421b; --dark:#15181b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--paper); color:var(--ink); line-height:1.6; }
+    .wrap { max-width:1000px; margin:0 auto; padding:32px 20px 64px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:40px; }
+    .brand { font-weight:800; letter-spacing:.02em; text-decoration:none; color:var(--ink); }
+    .back { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:12px; font-weight:700; color:var(--accent); margin:0 0 8px; }
+    h1 { font-size:clamp(34px,6vw,58px); line-height:1.03; margin:0 0 18px; }
+    .lead { font-size:19px; color:var(--muted); max-width:780px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin:28px 0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+    .card h2 { font-size:20px; margin:0 0 10px; }
+    .card p, .card li { font-size:15px; color:var(--muted); }
+    .card ul { padding-left:20px; margin:8px 0 0; }
+    .price { background:var(--dark); color:#f4f0e6; border-radius:20px; padding:28px; margin:30px 0; }
+    .price h2 { margin:0 0 8px; font-size:28px; }
+    .price p { color:#c9c3b6; margin:0 0 16px; }
+    .amount { font-size:44px; font-weight:800; letter-spacing:-.02em; margin:4px 0 2px; }
+    .amount small { font-size:16px; font-weight:500; color:#c9c3b6; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .btn { display:inline-block; padding:12px 20px; border-radius:999px; text-decoration:none; font-weight:700; font-size:15px; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-light { border:1px solid #f4f0e6; color:#f4f0e6; }
+    .fine { font-size:13px; color:var(--muted); }
+    .note { background:#fff6df; border:1px solid #e5c98e; border-radius:12px; padding:14px 16px; font-size:14px; margin:22px 0; }
+    a { color:var(--ink); }
+    @media (max-width:600px) { .top { align-items:flex-start; flex-direction:column; } h1 { font-size:38px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html">Victor Muchina</a>
+      <a class="back" href="index.html">← Back to services</a>
+    </div>
+
+    <p class="eyebrow">Digital product · for recruitment teams</p>
+    <h1>A first-pass shortlist you can audit.</h1>
+    <p class="lead">A small Python kit that reads plain-text CVs, compares them with a job brief and writes a ranked CSV for a human to review. No black-box ATS, no network calls, no external dependencies.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>What's inside</h2>
+        <ul>
+          <li><code>screen_cvs.py</code> — scoring script (Python 3, standard library only)</li>
+          <li><code>job_brief.json</code> — role, must-have and nice-to-have skills, experience range</li>
+          <li>Three fictional sample CVs and a sample CSV output</li>
+          <li>Two-page quick-start guide (PDF)</li>
+          <li>Optional LLM prompt templates</li>
+          <li>Data-protection checklist and licence</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Who it's for</h2>
+        <p>Small recruitment teams, HR consultants and agencies that want a transparent first pass before a human review. It is a good fit if you are comfortable running a Python script and editing a JSON file.</p>
+        <p>It is not an ATS, a background check or a hiring decision. It does not verify facts in a CV and it does not replace interviews or references.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>See the output first</h2>
+      <p>The sample page shows the ranked shortlist, the review flags and the matching logic. The kit is the same workflow, packaged for you to run on your own role.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="cv-screening-demo.html">See a sample shortlist</a>
+        <a class="btn" style="border:1px solid var(--ink);color:var(--ink)" href="cv-screening-demo.html#what-a-pilot-would-change">How a custom pilot differs</a>
+      </div>
+    </div>
+
+    <div class="price">
+      <h2>Price</h2>
+      <p class="amount">KES 5,000 <small>or US$49</small></p>
+      <p>One-time purchase. Manual delivery: after payment I email the ZIP within one business day.</p>
+      <p><strong>Kenya:</strong> send KES 5,000 to M-Pesa <strong>+254 797 389 366</strong>, then email the confirmation code to <a style="color:#f4f0e6" href="mailto:vicmuchina1234@gmail.com?subject=%5BIncome%20Ops%5D%20CV%20Screening%20Starter%20Kit%20order">vicmuchina1234@gmail.com</a>.</p>
+      <p><strong>Outside Kenya:</strong> email me for a PayPal invoice. I will send the ZIP after the payment clears.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:vicmuchina1234@gmail.com?subject=%5BIncome%20Ops%5D%20CV%20Screening%20Starter%20Kit%20order&amp;body=Hi%20Victor%2C%0A%0AI%27d%20like%20to%20buy%20the%20CV%20Screening%20Starter%20Kit.%0A%0APayment%20method%3A%20M-Pesa%20%2F%20PayPal%20invoice%0AM-Pesa%20confirmation%20code%20(if%20paid)%3A%20%0A%0AName%3A%0ACompany%3A%0A">Order by email</a>
+        <a class="btn btn-light" href="partners.html">For agencies</a>
+      </div>
+    </div>
+
+    <div class="note"><strong>Honest note:</strong> this is a starter kit, not a production ATS. The sample CVs are fictional. The script uses simple keyword matching and experience ranges; a custom pilot can add PDF parsing, LLM extraction, acknowledgement replies and a review dashboard. I use AI tools to move faster and I am transparent about that.</div>
+
+    <p class="fine">Victor Macharia Muchina · Nairobi, Kenya · <a href="index.html">Services</a> · <a href="cv-screening-demo.html">Sample output</a> · <a href="https://vicmuchina.github.io/victor-muchina-services/">Portfolio</a></p>
+  </div>
+</body>
+</html>
