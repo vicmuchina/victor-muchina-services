@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the CV Screening Starter Kit works — Victor Muchina</title>
+  <meta name="description" content="A plain-language build note for the CV Screening Starter Kit: what it scores, why it uses no LLM or network calls, and where a human takes over.">
+  <meta property="og:title" content="How the CV Screening Starter Kit works — Victor Muchina">
+  <meta property="og:description" content="What the kit scores, why every number can be traced to the role brief, and what it deliberately does not do.">
+  <meta property="og:image" content="https://vicmuchina.github.io/victor-muchina-services/assets/cv-kit-cover.png">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink:#15181b; --paper:#f4f0e6; --card:#fffdf7; --muted:#5f6468; --line:#d9d2c2; --accent:#b8421b; --dark:#15181b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--paper); color:var(--ink); line-height:1.6; }
+    .wrap { max-width:1000px; margin:0 auto; padding:32px 20px 64px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:40px; }
+    .brand { font-weight:800; letter-spacing:.02em; text-decoration:none; color:var(--ink); }
+    .back { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:12px; font-weight:700; color:var(--accent); margin:0 0 8px; }
+    h1 { font-size:clamp(34px,6vw,58px); line-height:1.03; margin:0 0 18px; }
+    .lead { font-size:19px; color:var(--muted); max-width:780px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin:28px 0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+    .card h2 { font-size:20px; margin:0 0 10px; }
+    .card p, .card li { font-size:15px; color:var(--muted); }
+    .card ul { padding-left:20px; margin:8px 0 0; }
+    .price { background:var(--dark); color:#f4f0e6; border-radius:20px; padding:28px; margin:30px 0; }
+    .price h2 { margin:0 0 8px; font-size:28px; }
+    .price p { color:#c9c3b6; margin:0 0 16px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .btn { display:inline-block; padding:12px 20px; border-radius:999px; text-decoration:none; font-weight:700; font-size:15px; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-light { border:1px solid #f4f0e6; color:#f4f0e6; }
+    .fine { font-size:13px; color:var(--muted); }
+    .note { background:#fff6df; border:1px solid #e5c98e; border-radius:12px; padding:14px 16px; font-size:14px; margin:22px 0; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+    table { width:100%; min-width:720px; border-collapse:collapse; font-size:14px; background:var(--card); }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:#efe9dc; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+    tr:last-child td { border-bottom:0; }
+    code { font:14px ui-monospace,SFMono-Regular,Menlo,monospace; background:#f0ebdf; padding:1px 4px; border-radius:4px; }
+    a { color:var(--ink); }
+    @media (max-width:600px) { .top { align-items:flex-start; flex-direction:column; } h1 { font-size:38px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html">Victor Muchina</a>
+      <a class="back" href="cv-screening-kit.html">← Back to the kit</a>
+    </div>
+
+    <p class="eyebrow">Build note · CV Screening Starter Kit</p>
+    <h1>How the shortlist is built — and where a human takes over.</h1>
+    <p class="lead">A plain-language note for recruitment teams: what the kit scores, why it avoids LLMs and network calls, and what it deliberately does not do.</p>
+
+    <div class="note"><strong>Short version:</strong> Python 3, standard library only. It reads plain-text CVs and a role brief, scores must-haves, nice-to-haves and experience, writes a ranked CSV, and flags missing must-haves. It is not an ATS and makes no hiring decisions.</div>
+
+    <div class="card" id="demo" style="margin-top:24px">
+      <h2>Watch the 36-second demo</h2>
+      <p>A real walkthrough of the kit: a flagged sample row, the ranked CSV, and the limits. Sample CVs are fictional; narration is AI (Kokoro).</p>
+      <div style="max-width:360px;margin:0 auto">
+        <video controls playsinline preload="metadata" poster="assets/cv-screening-starter-kit-demo-thumbnail.png" style="width:100%;height:auto;border-radius:18px;display:block">
+          <source src="assets/cv-screening-starter-kit-demo.mp4" type="video/mp4">
+          <track kind="captions" src="assets/cv-screening-starter-kit-demo.vtt" srclang="en" label="English" default>
+        </video>
+      </div>
+      <p class="fine">AI narration (Kokoro); original music/SFX; real sample output from the kit. <a href="cv-screening-kit.html#price">Buy on Gumroad — $49</a>.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>The problem</h2>
+        <p>Small recruitment teams get CVs by email. The first pass is often a human reading a folder for two hours, or an ATS that gives a score nobody can explain. Neither is a good fit when the volume is real but the team is small.</p>
+        <p>The kit is deliberately between those two: a script you can run locally, with scoring simple enough to read and challenge.</p>
+      </div>
+      <div class="card">
+        <h2>Who it's for</h2>
+        <p>Recruitment teams, HR consultants and agencies that receive plain-text CVs and want a transparent first review before a human reads the shortlist. It fits people who are comfortable running a Python script and editing a JSON brief.</p>
+        <p>It is not for PDF/OCR-heavy inboxes, regulated screening, or anyone expecting the tool to make the hiring decision.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>The real output</h2>
+      <p>The kit ships three fictional sample CVs and a sample role brief: <strong>Junior Python Automation Engineer</strong>, with must-haves <code>python</code>, <code>api</code>, <code>sql</code>, <code>git</code>; nice-to-haves <code>openai</code>, <code>llm</code>, <code>docker</code>, <code>linux</code>; experience range 1–3 years.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Candidate</th><th>Years</th><th>Must-have matched</th><th>Missing must-have</th><th>Score</th><th>Review flag</th></tr></thead>
+          <tbody>
+            <tr><td>Candidate A (fictional)</td><td>2</td><td>python, api, sql, git</td><td>—</td><td><strong>100</strong></td><td>No</td></tr>
+            <tr><td>Candidate C (fictional)</td><td>1</td><td>python, api, sql</td><td>git</td><td><strong>90.0</strong></td><td>Yes</td></tr>
+            <tr><td>Candidate B (fictional)</td><td>4</td><td>python, api, git</td><td>sql</td><td><strong>78.0</strong></td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">These are the actual sample rows in the kit's CSV output. Candidate C is the proof point: the score is high, but the missing <code>git</code> must-have is flagged for a human to check. Candidate B has a strong core but is missing <code>sql</code> and sits outside the 1–3 year range.</p>
+    </div>
+
+    <div class="card">
+      <h2>How the score is calculated</h2>
+      <ul>
+        <li><strong>Must-have coverage:</strong> 100 × (must-haves matched ÷ must-haves listed).</li>
+        <li><strong>Nice-to-haves:</strong> +3 for each matched term.</li>
+        <li><strong>Experience range:</strong> +15 if years are inside the brief's range; +3 if outside but present; −10 if more than one year above the maximum.</li>
+        <li><strong>Clamp:</strong> the result is clamped to 0–100 and rounded to one decimal.</li>
+        <li><strong>Review flag:</strong> set to Yes when any must-have is missing; the missing terms are written to the CSV.</li>
+      </ul>
+      <p>The point is not that the formula is clever. The point is that every number can be traced back to a line of text in the CV and a line in the brief.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>What it deliberately doesn't do</h2>
+        <ul>
+          <li>No LLM calls and no network access; the matching is plain keyword logic.</li>
+          <li>No PDF or OCR parsing; it reads <code>.txt</code> and <code>.md</code> files.</li>
+          <li>No semantic understanding: it checks whether a term appears, not whether the candidate really did the work.</li>
+          <li>No fact verification, reference checks or background checks.</li>
+          <li>No protected attributes in scoring. The CSV includes name and email for review; the score uses only must-have/nice-to-have terms and years.</li>
+          <li>No auto-rejection and no hiring decision. A human reviews every row before anything happens.</li>
+          <li>No ATS integration; it is a local script and a CSV.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Why no LLM?</h2>
+        <p>For a first-pass shortlist, a deterministic score is easier to audit. If a candidate is flagged, you can open the CV and the brief and see exactly why. There is no model to drift, no API key to manage, and no CV text leaving the machine.</p>
+        <p>An LLM can be useful for a later step: extracting structured facts from PDFs or writing a candidate summary. It is a different job, and it should be evaluated separately.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>What a production version would add</h2>
+      <p>PDF extraction, a structured job-brief editor, an audit log of every score change, a review dashboard, and acknowledgement replies. Those are the pieces a custom pilot can add around the same transparent core. The starter kit is the part you can read end-to-end first.</p>
+      <p class="fine">Want the diagnosis before the build? <a href="sample-workflow-audit-recruitment.pdf">See a sample recruitment workflow audit (PDF)</a> or the <a href="recruitment-audit.html">recruitment audit page</a> — KES 5,000 / $40, credited toward a pilot started within 14 days.</p>
+    </div>
+
+    <div class="price">
+      <h2>Try the output</h2>
+      <p>Watch the demo, inspect the sample shortlist, then decide whether the kit fits your workflow.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://vicmuchina.gumroad.com/l/cv-screening-starter-kit">Buy on Gumroad — $49</a>
+        <a class="btn btn-light" href="cv-screening-demo.html">See a sample shortlist</a>
+        <a class="btn btn-light" href="cv-screening-kit.html">Back to the kit</a>
+      </div>
+    </div>
+
+    <div class="note"><strong>Honest note:</strong> this is a starter kit, not a production ATS. The sample CVs are fictional and the scores are from the sample run. The script uses simple keyword matching and experience ranges. I use AI tools to move faster and I am transparent about that.</div>
+
+    <p class="fine">Victor Macharia Muchina · Nairobi, Kenya · <a href="index.html">Services</a> · <a href="cv-screening-kit.html">CV Screening Starter Kit</a> · <a href="cv-screening-demo.html">Sample output</a></p>
+  </div>
+</body>
+</html>
